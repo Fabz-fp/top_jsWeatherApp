@@ -1,4 +1,5 @@
 import { fetchWeather } from "./api";
+import { processWeatherData } from "./utils";
 
 const form = document.getElementById("weather-form");
 const input = document.getElementById("location-input");
@@ -9,8 +10,9 @@ form.addEventListener("submit", async (e) => {
     const location = input.value;
 
     try {
-        const data = await fetchWeather(location);
-        console.log(data);
+        const rawData = await fetchWeather(location);
+        const weather = processWeatherData(rawData);
+        console.log(weather);
     } catch (error) {
         console.error(error);
     }   
