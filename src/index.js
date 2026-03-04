@@ -1,10 +1,17 @@
 import { fetchWeather } from "./api";
 
-const location = "California";
+const form = document.getElementById("weather-form");
+const input = document.getElementById("location-input");
 
-try {
-    const data = await fetchWeather(location);
-    console.log(data);
-} catch (error) {
-    console.error(error);
-}
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const location = input.value;
+
+    try {
+        const data = await fetchWeather(location);
+        console.log(data);
+    } catch (error) {
+        console.error(error);
+    }   
+});
