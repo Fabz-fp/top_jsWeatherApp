@@ -8,6 +8,9 @@ body {
 form {
     margin-bottom: 2rem;
 }
+.hidden {
+    display: none;
+}
 
 #weather-container {
     background: white;
